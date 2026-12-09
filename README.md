@@ -6,7 +6,7 @@ Linux-first CLI and AI Agent Skill (`SKILL.md`) for pre-execution address, token
 - **Live On-Chain Enrichment (Alchemy):** Detects smart contract bytecode, transaction counts, and ERC-20 token metadata.
 - **Webacy DD Risk Scoring:** Integrates `https://api.webacy.com` (`x-api-key`) with automatic `mock_fallback` mode when running without a key.
 - **Local SQLite TTL Cache:** Prevents redundant API calls (`~/.cache/webacy-dd/cache.sqlite`).
-- **CI/CD & Agent Gate:** Exits with code `2` when `overallRisk` exceeds `--fail-above`.
+- **CI/CD & Agent Gate:** Exits with code `2` when `overallRisk  exceeds `--fail-above`.
 
 ## Quick Start
 ```bash

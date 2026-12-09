@@ -46,14 +46,14 @@ class TTLCache:
         expires_at = time.time() + self.ttl
         with sqlite3.connect(self.db_path) as conn:
             conn.execute(
-                "INSERT ROR REPLACE INTO cache (key, expires_at, payload) VALUES (?, ?, ?)",
+                "INSERT OR REPLACE INTO cache (key, expires_at, payload) VALUES (?, ?, ?)",
                 (key, expires_at, json.dumps(value)),
             )
 
 
 class AlchemyEnricher:
     def __init__(self, api_key: Optional[str] = None, chain: str = "eth-mainnet"):
-        self.api_key = api_key or os.getenv("ALCHEMY_API_KEY", "")
+        self.api_key = api_key if api_key is not None else os.getenv("ALCHEMY_API_KEY", "")
         self.rpc_url = f"https://{chain}.g.alchemy.com/v2/{self.api_key}"
 
     def _rpc(self, method: str, params: list) -> Any:
@@ -87,7 +87,7 @@ class AlchemyEnricher:
             "is_contract": is_contract,
             "bytecode_bytes": max(0, (len(code) - 2) // 2),
             "tx_count": int(tx_hex, 16),
-            "token_metadata": token_metadata,
+            "token_metadata": token_meta,
         }
 
 
@@ -95,7 +95,7 @@ class WebacyClient:
     BASE_URL = "https://api.webacy.com"
 
     def __init__(self, api_key: Optional[str] = None, mock: bool = False):
-        self.api_key = api_key or os.getenv("WEBACY_API_KEY", "")
+        self.api_key = api_key if api_key is not None else os.getenv("WEBACY_API_KEY", "")
         self.mock = mock or not bool(self.api_key)
 
     def scan_address(self, address: str, chain: str = "eth", is_contract: bool = False) -> Dict[str, Any]:
@@ -162,10 +162,11 @@ def run_scan(
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="webacy-dd",
-        destraption="CLI Asset & Contract Due Diligence Scanner (Webacy DD + Alchemy)",
+        description="CLI Asset & Contract Due Diligence Scanner (Webacy DD + Alchemy)",
     )
-    sub = parser.add_subparses(dest="command", required=True)
 
+
+    sub = parser.add_subparsers(dest="command", required=True)
     scan_p = sub.add_parser("scan", help="Scan an EVM address or token contract")
     scan_p.add_argument("address", help="0x EVM address or contract")
     scan_p.add_argument("--chain", default="eth", help="Webacy chain code (eth, base, arb, pol, bsc)")
