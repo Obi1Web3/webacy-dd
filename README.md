@@ -7,7 +7,7 @@
 </div>
 
 ```console
-obiwan@obi1web3:~$ git clone [https://github.com/Obi1Web3/webacy-dd.git](https://github.com/Obi1Web3/webacy-dd.git)
+obiwan@obi1web3:~$ git clone https://github.com/Obi1Web3/webacy-dd.git
 Cloning into 'webacy-dd'...
 remote: Enumerating objects: done.
 Receiving objects: 100% (128/128), done.
